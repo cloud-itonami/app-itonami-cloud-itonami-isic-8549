@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8549
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.othereducationprovider.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8549")
+  (:iri-base "https://itonami.cloud/ns/other-education-provider#")
+
+  (class :other-education-provider/StudentIntakeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:other-education-provider/DomainGovernedArtifact])
+    (:primary-key :other-education-provider/entityId)
+    (:required [:other-education-provider/entityId :other-education-provider/enrollmentDate :other-education-provider/programCode :other-education-provider/jurisdictionCode :other-education-provider/completionStatus :other-education-provider/gpaScore])
+    (:invariant "A StudentIntakeRecord must have exactly one TrainingProvider link before enrollmentDate is set.")
+    (:meaning "Enforces that every student intake record is linked to a registered training provider before enrollment is confirmed."))
+
+  (class :other-education-provider/RegulatoryAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:other-education-provider/DomainGovernedArtifact])
+    (:primary-key :other-education-provider/entityId)
+    (:required [:other-education-provider/entityId :other-education-provider/assessmentDate :other-education-provider/jurisdictionCode :other-education-provider/complianceScore :other-education-provider/isCompliant :other-education-provider/findingCount])
+    (:invariant "An InstructorLicense must have screeningScore >= 0.75 and isActive == true before being linked to a TrainingProvider.")
+    (:meaning "Prevents assignment of instructors whose license screening score falls below the jurisdictional threshold."))
+
+  (class :other-education-provider/InstructorLicense
+    (:extends [:kotoba/Resource])
+    (:implements [:other-education-provider/DomainGovernedArtifact])
+    (:primary-key :other-education-provider/entityId)
+    (:required [:other-education-provider/entityId :other-education-provider/licenseNumber :other-education-provider/issuedDate :other-education-provider/expiryDate :other-education-provider/isActive :other-education-provider/screeningScore])
+    (:invariant "A CertificationRecord can only be created when the linked StudentIntakeRecord has completionStatus == true.")
+    (:meaning "Ensures certification is only issued after all program modules are completed and the student's intake record is marked complete."))
+
+  (class :other-education-provider/CertificationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:other-education-provider/DomainGovernedArtifact])
+    (:primary-key :other-education-provider/entityId)
+    (:required [:other-education-provider/entityId :other-education-provider/certificateNumber :other-education-provider/issuedDate :other-education-provider/finalScore :other-education-provider/isVerified])
+    (:invariant "A TrainingProvider with isActive == true must have at least one RegulatoryAssessment where isCompliant == true and assessmentDate is within")
+    (:meaning "Validates that a training provider maintains at least one non-expired RegulatoryAssessment with isCompliant == true."))
+
+  (class :other-education-provider/TrainingProvider
+    (:extends [:kotoba/Resource])
+    (:implements [:other-education-provider/DomainGovernedArtifact])
+    (:primary-key :other-education-provider/entityId)
+    (:required [:other-education-provider/entityId :other-education-provider/providerName :other-education-provider/registrationDate :other-education-provider/jurisdictionCode :other-education-provider/isActive :other-education-provider/totalEnrollments])
+    (:invariant "An AuditLedgerEntry with isImmutable == true must reject all property mutations.")
+    (:meaning "Guarantees that once an audit ledger entry is sealed, no subsequent action can modify its properties."))
+
+  (class :other-education-provider/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:other-education-provider/DomainGovernedArtifact])
+    (:primary-key :other-education-provider/entityId)
+    (:required [:other-education-provider/entityId :other-education-provider/eventTimestamp :other-education-provider/eventType :other-education-provider/actorId :other-education-provider/isImmutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit trail entry recording a governance-relevant event in the provider lifecycle."))
+
+  (relation :other-education-provider/studentEnrolledInProvider
+    (:from :other-education-provider/StudentIntakeRecord)
+    (:to :other-education-provider/TrainingProvider)
+    (:foreign-key :other-education-provider/entityId))
+
+  (relation :other-education-provider/providerSubjectToAssessment
+    (:from :other-education-provider/TrainingProvider)
+    (:to :other-education-provider/RegulatoryAssessment)
+    (:foreign-key :other-education-provider/entityId))
+
+  (relation :other-education-provider/instructorAssignedToProvider
+    (:from :other-education-provider/InstructorLicense)
+    (:to :other-education-provider/TrainingProvider)
+    (:foreign-key :other-education-provider/entityId))
+
+  (relation :other-education-provider/studentCertifiedByRecord
+    (:from :other-education-provider/StudentIntakeRecord)
+    (:to :other-education-provider/CertificationRecord)
+    (:foreign-key :other-education-provider/entityId))
+
+  (relation :other-education-provider/auditEntryForProvider
+    (:from :other-education-provider/AuditLedgerEntry)
+    (:to :other-education-provider/TrainingProvider)
+    (:foreign-key :other-education-provider/entityId))
+
+  (action :other-education-provider/register-student-intake
+    (:target :other-education-provider/StudentIntakeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new student intake record and links it to the training provider."))
+
+  (action :other-education-provider/submit-regulatory-assessment
+    (:target :other-education-provider/RegulatoryAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Files a new jurisdiction-specific regulatory assessment against a training provider."))
+
+  (action :other-education-provider/renew-instructor-license
+    (:target :other-education-provider/InstructorLicense)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Extends the expiry date of an instructor license after successful re-screening."))
+
+  (action :other-education-provider/issue-certification
+    (:target :other-education-provider/CertificationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a final certification record to a student upon successful program completion."))
+
+  (action :other-education-provider/seal-audit-ledger-entry
+    (:target :other-education-provider/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an audit ledger entry as immutable, preventing further modification."))
+
+  (action :other-education-provider/deactivate-training-provider
+    (:target :other-education-provider/TrainingProvider)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets a training provider to inactive status, halting new student enrollments."))
+
+)
