@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StudentIntakeRecord } from './StudentIntakeRecord.js';
-import type { RegulatoryAssessment } from './RegulatoryAssessment.js';
-import type { InstructorLicense } from './InstructorLicense.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic8549ConceptNode } from './Isic8549ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,29 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TrainingProvider {
+export namespace Isic8549CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'jurisdictionCode'
-    | 'providerName'
-    | 'registrationDate'
-    | 'totalEnrollments'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditEntries: $SingleLinkAccessor<AuditLedgerEntry>;
-    readonly enrolledStudents: $SingleLinkAccessor<StudentIntakeRecord>;
-    readonly licensedInstructors: $SingleLinkAccessor<InstructorLicense>;
-    readonly regulatoryAssessments: RegulatoryAssessment.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic8549ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace TrainingProvider {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,33 +82,33 @@ export namespace TrainingProvider {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProviderName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly providerName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'TargetConceptCode'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalEnrollments'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly totalEnrollments: $PropType['integer'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,35 +124,35 @@ export namespace TrainingProvider {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TrainingProvider, TrainingProvider.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8549CrosswalkEdge, Isic8549CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TrainingProvider.Props = keyof TrainingProvider.Props,
-  > = $Osdk.Instance<TrainingProvider, OPTIONS, K>;
+    K extends keyof Isic8549CrosswalkEdge.Props = keyof Isic8549CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic8549CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TrainingProvider.Props = keyof TrainingProvider.Props,
+    K extends keyof Isic8549CrosswalkEdge.Props = keyof Isic8549CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TrainingProvider extends $ObjectTypeDefinition {
+export interface Isic8549CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TrainingProvider';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8549CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TrainingProvider.ObjectSet;
-    props: TrainingProvider.Props;
-    linksType: TrainingProvider.Links;
-    strictProps: TrainingProvider.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TrainingProvider';
-    description: 'An independent or community-based education provider operating under ISIC 8549 classification.';
-    displayName: 'Training Provider';
+    objectSet: Isic8549CrosswalkEdge.ObjectSet;
+    props: Isic8549CrosswalkEdge.Props;
+    linksType: Isic8549CrosswalkEdge.Links;
+    strictProps: Isic8549CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic8549CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-8549 concepts to external registries.';
+    displayName: 'ISIC-8549 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -152,21 +160,30 @@ export interface TrainingProvider extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditEntries: $ObjectMetadata.Link<AuditLedgerEntry, false>;
-      enrolledStudents: $ObjectMetadata.Link<StudentIntakeRecord, false>;
-      licensedInstructors: $ObjectMetadata.Link<InstructorLicense, false>;
-      regulatoryAssessments: $ObjectMetadata.Link<RegulatoryAssessment, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic8549ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,15 @@ export interface TrainingProvider extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,33 +217,33 @@ export interface TrainingProvider extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'OntologyVerificationState'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProviderName'
+       *   display name: 'RepositoryAnchorId'
        */
-      providerName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'TargetConceptCode'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalEnrollments'
+       *   display name: 'TargetSchemeCode'
        */
-      totalEnrollments: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,21 +257,21 @@ export interface TrainingProvider extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.TrainingProvider';
+    rid: 'ri.Isic8549CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TrainingProvider = {
+export const Isic8549CrosswalkEdge = {
   type: 'object',
-  apiName: 'TrainingProvider',
+  apiName: 'Isic8549CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TrainingProvider',
+    rid: 'ri.Isic8549CrosswalkEdge',
   },
-} satisfies TrainingProvider & { internalDoNotUseMetadata: { rid: string } } as TrainingProvider;
+} satisfies Isic8549CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic8549CrosswalkEdge;
